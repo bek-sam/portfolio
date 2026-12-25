@@ -195,6 +195,11 @@ export default function Home() {
                         <span className="size-1.5 rounded-full bg-accent" /> current
                       </span>
                     )}
+                    {e.incoming && (
+                      <span className="mt-2 flex items-center gap-1.5 normal-case tracking-normal text-amber">
+                        <span className="size-1.5 rounded-full bg-amber" /> incoming
+                      </span>
+                    )}
                     {e.kind === "leadership" && (
                       <span className="mt-2 block normal-case tracking-normal text-violet">leadership</span>
                     )}
@@ -205,15 +210,15 @@ export default function Home() {
                     </h3>
                     <p className="mt-0.5 text-xs text-faint">{e.location}</p>
                     <p className="mt-3 text-sm leading-relaxed text-muted">{e.summary}</p>
-                    <ul className="mt-3 space-y-2">
+                    {e.bullets.length > 0 && <ul className="mt-3 space-y-2">
                       {e.bullets.map((b) => (
                         <li key={b} className="flex gap-3 text-sm leading-relaxed text-muted">
                           <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-faint" />
                           <span>{b}</span>
                         </li>
                       ))}
-                    </ul>
-                    <Pills items={e.stack} />
+                    </ul>}
+                    {e.stack.length > 0 && <Pills items={e.stack} />}
                   </div>
                 </li>
               ))}
@@ -362,7 +367,7 @@ export default function Home() {
                 <p className="pt-2">
                   <span className="text-accent">$</span> echo $STATUS
                 </p>
-                <p className="text-muted">open to new-grad SWE / AI engineer roles · grad {profile.graduation.toLowerCase()}</p>
+                <p className="text-muted">open to new-grad SWE / AI engineer roles · {profile.graduation}</p>
                 <p className="pt-2">
                   <span className="text-accent">$</span> open mailto:<a className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent" href={`mailto:${profile.email}`}>{profile.email}</a>
                   <span className="caret" aria-hidden />

@@ -13,13 +13,13 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/bek-sam",
   linkedinPosts: "https://www.linkedin.com/in/bek-sam/recent-activity/all/",
   resume: "/Bekbolsun_Samaganov_Resume.pdf",
-  status: "Open to new-grad SWE / AI engineer roles · 2027",
-  graduation: "Dec 2026",
+  status: "Incoming: Entegris · Microsoft · 2027",
+  graduation: "M.S. May 2028",
   tagline:
     "I build software that people can trust, including the guardrails around AI agents. I've shipped native apps, multi-tenant SaaS, and an agent authorization gateway, and my work is tested and documented.",
   about: [
-    "I'm a CS senior at North American University in Houston (GPA 3.58, major GPA 3.70, graduating Dec 2026). I started my career in Bishkek, Kyrgyzstan in 2022, building travel-booking interfaces and teaching React at a coding school, then moved into backend, data and AI systems.",
-    "Right now I'm the only software engineer at Keystone Tile, a stone and tile distributor with five locations. I sit with the people who use my tools, learn how they work, and build what they need. So far that's a native iOS/macOS app, a website rebuild, data pipelines and field-sales software.",
+    "I finished my B.S. in Computer Science (Software Engineering) at North American University in Houston in Dec 2026 (GPA 3.55, major GPA 3.70), and I start an M.S. in Artificial Intelligence (Data Analytics) at Indiana Wesleyan University in Jan 2027. In Spring 2027 I join Entegris as an AI Continuous Improvement Co-Op, and in Summer 2027 I join Microsoft as a Software Engineer Intern on the Security & Identity team. I started my career in Bishkek, Kyrgyzstan in 2022, building travel-booking interfaces and teaching React at a coding school, then moved into backend, data and AI systems.",
+    "Right now I'm the only software engineer at Keystone Tile, a stone and tile distributor with five locations. I sit with the people who use my tools, learn how they work, and build what they need. So far that's a native iOS/macOS app, a website rebuild, label and data-sheet tools, and a field-sales platform that replaced a paid SaaS.",
     "Outside work I build with AI agents in two ways. I engineer guardrails for them: policy engines, passkey approvals, and audit trails. I also use them as a team: I designed a 20-role Claude Code agent team with its own operating system of ownership rules, review gates, and evals. I write about it on LinkedIn, and I'm careful to say exactly what's real, what's simulated and what's projected.",
   ],
 };
@@ -27,9 +27,9 @@ export const profile = {
 export type Stat = { value: string; label: string };
 
 export const heroStats: Stat[] = [
-  { value: "6", label: "engineering & leadership roles" },
-  { value: "14", label: "projects shipped or prototyped" },
-  { value: "2,800+", label: "automated tests across projects" },
+  { value: "8", label: "engineering & leadership roles (2 incoming)" },
+  { value: "18", label: "projects shipped or prototyped" },
+  { value: "3,000+", label: "automated tests across projects" },
   { value: "10+", label: "certifications" },
 ];
 
@@ -42,10 +42,34 @@ export type Experience = {
   bullets: string[];
   stack: string[];
   current?: boolean;
+  incoming?: boolean;
   kind?: "work" | "leadership";
 };
 
 export const experience: Experience[] = [
+  {
+    company: "Microsoft",
+    role: "Software Engineer Intern, Security & Identity",
+    period: "May 2027 — Aug 2027",
+    location: "Redmond, WA",
+    incoming: true,
+    kind: "work",
+    summary: "Incoming Summer 2027 internship on the Security & Identity team.",
+    bullets: [],
+    stack: [],
+  },
+  {
+    company: "Entegris",
+    role: "AI Continuous Improvement Co-Op",
+    period: "Feb 2027 — May 2027",
+    location: "Decatur, TX",
+    incoming: true,
+    kind: "work",
+    summary:
+      "Incoming Spring 2027 co-op with the Continuous Improvement team, bringing practical AI and automation (Microsoft Copilot, Power Automate, Power BI) to manufacturing, quality and supply-chain work.",
+    bullets: [],
+    stack: [],
+  },
   {
     company: "Keystone Tile",
     role: "Software Engineer Intern",
@@ -59,10 +83,12 @@ export const experience: Experience[] = [
       "Built Keystone Hub, a native SwiftUI app for iPhone, iPad and Mac (~34K lines of Swift, zero third-party packages). It gives showroom and warehouse staff offline search over a 4,362-product catalog.",
       "Engineered offline-first sync with atomic, SHA-256-verified SQLite generations and one-click rollback, plus FTS5 search using weighted BM25 ranking and exact-SKU-first ordering.",
       "Shipped on-device barcode, OCR and stone photo matching with Apple Vision under a strict confidence policy, covered by 105 XCTests and 62 in-app self-tests in GitHub Actions CI.",
-      "Built FieldOps, a field-sales platform (Django, Next.js, SwiftUI, Terraform/AWS), and a Next.js 16 website rebuild covering 1,764 products, 40 pages and 11 APIs, hardened with Zod, CSP and rate limits.",
+      "Architected the field-sales platform that replaced Repsly, a paid SaaS: a Django REST API (350+ OpenAPI operations, PostgreSQL row-level security), a Next.js web app, a SwiftUI iOS app and Terraform on AWS.",
+      "Replaced paid label, data-sheet and SKU-scanning tools with one internal app, saving the company over $13K a year.",
+      "Rebuilt the Next.js 16 website covering 1,764 products, 40 pages and 11 APIs, hardened with Zod, CSP and rate limits.",
       "Automated product data sheets for 1,583 SKUs at 99.975% visual match (SSIM 0.9995), and label generators producing 826 QR cards with 0 scan failures.",
     ],
-    stack: ["Swift", "SwiftUI", "SQLite FTS5", "Vision", "Next.js", "Django", "Python", "Terraform", "AWS"],
+    stack: ["Swift", "SwiftUI", "SQLite FTS5", "Vision", "Next.js", "Django", "PostgreSQL", "Python", "Terraform", "AWS"],
   },
   {
     company: "KurultAi R&D Club",
@@ -214,6 +240,37 @@ export const projects: Project[] = [
     category: "AI / ML",
   },
   {
+    slug: "floodready-houston",
+    name: "FloodReady Houston",
+    kicker: "CodeRED Orion 2026 (UH) · solo",
+    period: "Oct 2026",
+    role: "Solo developer",
+    oneLiner: "An address-first flood-safety app for Houston: flood risk, live alerts, safe-route checks and recovery steps in 5 languages.",
+    problem:
+      "In a flood, people need one clear answer for their own address, not twelve agency websites. I wanted one app that combines the public data and still works when the network or the AI quota fails.",
+    built: [
+      "Combined 12 public data sources (USGS, NOAA, NWS, FEMA) and indexed 357,241 Hurricane Harvey flood polygons in a SQLite R*Tree for 11–21 ms address lookups",
+      "A cited LangGraph + RAG assistant that passed 38/40 evals and 15/15 citation checks; deterministic routing and an answer cache cut median latency from 811 to 228 ms and tokens by 71%",
+      "A full-duplex Gemini Live voice mode with barge-in and captions, at a 1.4 s median from end of speech to first audio",
+      "A FastAPI backend with 240 tests and fallbacks (model rotation, BM25-only search, template answers), plus an offline-first PWA with 0 axe-core violations",
+    ],
+    metrics: [
+      { value: "12", label: "public data sources" },
+      { value: "240", label: "backend tests" },
+      { value: "228 ms", label: "median AI answer" },
+      { value: "5", label: "languages" },
+    ],
+    stack: ["Python", "FastAPI", "LangGraph", "RAG", "Gemini Live", "SQLite R*Tree", "React", "PWA"],
+    honesty: "Hackathon build. Every feature also runs without API keys through the fallbacks.",
+    links: [
+      { label: "GitHub", href: "https://github.com/bek-sam/floodready-houston" },
+      { label: "Demo video", href: "https://youtu.be/FJ9Uc15GI_A" },
+    ],
+    accent: "sky",
+    featured: true,
+    category: "AI / ML",
+  },
+  {
     slug: "wardrobe-ai",
     name: "Wardrobe AI",
     kicker: "Personal project · solo",
@@ -240,6 +297,46 @@ export const projects: Project[] = [
     accent: "amber",
     featured: true,
     category: "AI / ML",
+  },
+  {
+    slug: "gaia-agent",
+    name: "GAIA Agent",
+    kicker: "Hugging Face Agents Course · solo",
+    period: "Oct 2026",
+    role: "Solo developer",
+    oneLiner:
+      "A tool-calling research agent with 9 tools (web search, page fetch, Wikipedia, sandboxed Python, media analysis) that scored 100% (20/20) on the course's GAIA benchmark for about $0.78 in API cost. Model-written code runs in a sandbox with no network or keys, and web content is treated as untrusted.",
+    stack: ["Python", "OpenAI Responses API", "Gemini", "Tool calling", "Sandboxing"],
+    links: [{ label: "GitHub", href: "https://github.com/bek-sam/gaia-final" }],
+    accent: "lime",
+    category: "AI / ML",
+  },
+  {
+    slug: "research-digest",
+    name: "research-digest",
+    kicker: "Personal tool · solo",
+    period: "Nov 2026",
+    role: "Solo developer",
+    oneLiner:
+      "A daily digest that collects arXiv, Hugging Face papers and GitHub repos, triages them with Claude Haiku, scores the best with Claude Opus against a claim-versus-evidence rubric, and sends results to a Telegram bot. 114 unit tests and 8 live eval scripts.",
+    stack: ["Python", "Claude API", "Telegram", "systemd", "Oracle Cloud"],
+    links: [{ label: "GitHub", href: "https://github.com/bek-sam/research-digest" }],
+    accent: "violet",
+    category: "AI / ML",
+  },
+  {
+    slug: "zerde",
+    name: "Zerde",
+    kicker: "Personal project · solo",
+    period: "Nov 2026",
+    role: "Full-stack developer",
+    oneLiner:
+      "A bilingual Kyrgyz/Russian entrance-exam prep platform (web + mobile): a Fastify + Prisma API with 107 routes over 36 models, an idempotent offline progress outbox, Redis-cached leaderboards (12,800+ req/s at 12 ms p99 in load tests) and a streaming Claude tutor grounded in lesson content.",
+    stack: ["React 19", "Fastify", "Prisma", "PostgreSQL", "Redis", "Expo", "Claude API"],
+    honesty: "Not launched yet. The successor of Study Path.",
+    links: [],
+    accent: "amber",
+    category: "Full-stack",
   },
   {
     slug: "neurotech",
@@ -421,14 +518,22 @@ export const honors: { title: string; detail: string; year: string }[] = [
   { title: "National Math Olympiad", detail: "Gold medal, twice", year: "2020–21" },
   { title: "Rice Hackathon", detail: "IntentLock, Persona challenge (solo)", year: "2026" },
   { title: "Rice Datathon", detail: "NeuroTech: Mind Over Matter (team of 4)", year: "2026" },
+  { title: "CodeRED Orion (UH)", detail: "FloodReady Houston (solo)", year: "2026" },
+  { title: "Hugging Face Agents Course", detail: "GAIA benchmark: 100% (20/20)", year: "2026" },
 ];
 
 export const education = [
   {
+    school: "Indiana Wesleyan University",
+    degree: "M.S. Artificial Intelligence, Data Analytics",
+    period: "Jan 2027 — May 2028",
+    detail: "Hybrid program",
+  },
+  {
     school: "North American University",
-    degree: "B.S. Computer Science, Software Development",
+    degree: "B.S. Computer Science, Software Engineering",
     period: "Sep 2023 — Dec 2026",
-    detail: "GPA 3.58 · Major GPA 3.70",
+    detail: "GPA 3.55 · Major GPA 3.70",
   },
   {
     school: "ZERO ONE Coding School",
