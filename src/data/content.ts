@@ -28,7 +28,7 @@ export type Stat = { value: string; label: string };
 
 export const heroStats: Stat[] = [
   { value: "8", label: "engineering & leadership roles (2 incoming)" },
-  { value: "18", label: "projects shipped or prototyped" },
+  { value: "22", label: "projects shipped or prototyped" },
   { value: "3,000+", label: "automated tests across projects" },
   { value: "10+", label: "certifications" },
 ];
@@ -80,12 +80,13 @@ export const experience: Experience[] = [
     summary:
       "Sole engineer for a natural stone & tile distributor (5 locations, founded 1995). Product owner and engineer across 7 internal tools.",
     bullets: [
-      "Built Keystone Hub, a native SwiftUI app for iPhone, iPad and Mac (~34K lines of Swift, zero third-party packages). It gives showroom and warehouse staff offline search over a 4,362-product catalog.",
+      "Built Keystone Hub, a native SwiftUI app for iPhone, iPad and Mac (~34K lines of Swift, zero third-party packages). Used weekly by 30+ showroom and warehouse staff, it replaced Excel lookups with offline search over a 4,362-product catalog by SKU, color, size, aisle or barcode.",
       "Engineered offline-first sync with atomic, SHA-256-verified SQLite generations and one-click rollback, plus FTS5 search using weighted BM25 ranking and exact-SKU-first ordering.",
       "Shipped on-device barcode, OCR and stone photo matching with Apple Vision under a strict confidence policy, covered by 105 XCTests and 62 in-app self-tests in GitHub Actions CI.",
       "Architected the field-sales platform that replaced Repsly, a paid SaaS: a Django REST API (350+ OpenAPI operations, PostgreSQL row-level security), a Next.js web app, a SwiftUI iOS app and Terraform on AWS.",
       "Replaced paid label, data-sheet and SKU-scanning tools with one internal app, saving the company over $13K a year.",
       "Rebuilt the Next.js 16 website covering 1,764 products, 40 pages and 11 APIs, hardened with Zod, CSP and rate limits.",
+      "Built hybrid product search over 4,703 SKUs (BM25 + embeddings with reciprocal rank fusion in pgvector), raising precision@10 from 0.737 to 0.868 on 500 real customer questions.",
       "Automated product data sheets for 1,583 SKUs at 99.975% visual match (SSIM 0.9995), and label generators producing 826 QR cards with 0 scan failures.",
     ],
     stack: ["Swift", "SwiftUI", "SQLite FTS5", "Vision", "Next.js", "Django", "PostgreSQL", "Python", "Terraform", "AWS"],
@@ -339,6 +340,48 @@ export const projects: Project[] = [
     category: "Full-stack",
   },
   {
+    slug: "nt",
+    name: "nt: AI explainer-video studio",
+    kicker: "Personal project · solo",
+    period: "Oct — Nov 2026",
+    role: "Solo developer",
+    oneLiner:
+      "An MCP server with 23 tools that lets Claude script, render and assemble narrated Manim explainer videos on any topic, with ElevenLabs narration timed per word, a voice check against the script, language profiles (English, Spanish, Kyrgyz, Russian) and a 6-video quality benchmark run before every scene-kit change.",
+    stack: ["Python", "MCP", "Manim", "ElevenLabs", "ffmpeg", "Claude"],
+    honesty: "Private repo.",
+    links: [],
+    accent: "violet",
+    category: "AI / ML",
+  },
+  {
+    slug: "market-desk",
+    name: "Market Desk",
+    kicker: "Personal research · solo",
+    period: "Nov 2026",
+    role: "Solo developer",
+    oneLiner:
+      "A stock research system on SEC EDGAR, FRED and FINRA data that tests trading signals the strict way: walk-forward validation, deflated Sharpe, block bootstrap and a Benjamini-Hochberg promotion gate. It tested 128 signal settings and scanned 418,423 SEC filings, and honestly promoted none.",
+    stack: ["Python", "pandas", "Statistics", "SEC EDGAR", "Claude"],
+    honesty: "Research and simulated trading only. No signal passed all checks, and that is the result.",
+    links: [],
+    accent: "amber",
+    category: "AI / ML",
+  },
+  {
+    slug: "mcp-hub",
+    name: "MCP servers & hub",
+    kicker: "Personal tools · solo",
+    period: "Oct — Nov 2026",
+    role: "Solo developer",
+    oneLiner:
+      "Python Model Context Protocol servers that let Claude run a YouTube channel (15 FastMCP tools) and Instagram accounts through their official APIs, plus a hub that serves them behind one HTTPS endpoint with 8 cross-platform tools, OAuth refresh and multi-account routing.",
+    stack: ["Python", "FastMCP", "OAuth", "Docker", "Cloudflare Tunnel", "Oracle Cloud"],
+    honesty: "Private repos.",
+    links: [],
+    accent: "lime",
+    category: "AI / ML",
+  },
+  {
     slug: "neurotech",
     name: "NeuroTech: Mind Over Matter",
     kicker: "Rice Datathon 2026 · team of 4",
@@ -484,6 +527,19 @@ export const projects: Project[] = [
     stack: ["Algorithms", "Data structures", "C++"],
     links: [{ label: "GitHub", href: "https://github.com/bek-sam/competitive_programming_recourses" }],
     accent: "violet",
+    category: "Learning",
+  },
+  {
+    slug: "interactive-learning-tools",
+    name: "Hands-on Learning Library",
+    kicker: "Open resource · solo",
+    period: "Dec 2026",
+    role: "Author",
+    oneLiner:
+      "A one-file web page that lists 514 interactive learning tools (simulators, 3D models, explorable explanations) by school subject and university major, with search, level/price/device filters, a printable 'My list' and share links. Every link was checked.",
+    stack: ["HTML", "JavaScript", "Python"],
+    links: [{ label: "GitHub", href: "https://github.com/bek-sam/interactive-learning-tools" }],
+    accent: "sky",
     category: "Learning",
   },
 ];

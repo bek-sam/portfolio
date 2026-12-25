@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source for public/Bekbolsun_Samaganov_Resume.pdf. Regenerate with: npm run resume -->
+<!-- OLD (Oct 2026). Since Dec 2026 public/Bekbolsun_Samaganov_Resume.pdf comes from the job-hunter resume generator (no phone). Do not run npm run resume. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -31,16 +31,14 @@
 </header>
 
 <h2>Experience</h2>
-<div class="row"><span><b>Software Engineer Intern, Security &amp; Identity (Incoming)</b> | Microsoft, Redmond, WA</span><span class="when">May 2027 – Aug 2027</span></div>
-<div class="row"><span><b>AI Continuous Improvement Co-Op (Incoming)</b> | Entegris, Decatur, TX</span><span class="when">Feb 2027 – May 2027</span></div>
 <div class="row"><span><b>Software Engineer Intern</b> | Keystone Tile, Houston, TX</span><span class="when">Jun 2026 – Present</span></div>
 <ul>
   <li>Sole engineer at a 5-location distributor. Built Keystone Hub, a native SwiftUI app for iPhone, iPad and Mac (~34K lines of Swift) giving staff offline search over a 4,362-product catalog.</li>
   <li>Engineered offline-first catalog sync with atomic, SHA-256-verified SQLite generations, import quality gates and one-click rollback; built FTS5 search with weighted BM25 ranking and exact-SKU-first ordering.</li>
   <li>Shipped on-device barcode, OCR and stone photo matching with Apple Vision under a strict confidence policy, covered by 105 XCTests and 62 in-app self-tests in GitHub Actions CI.</li>
-  <li>Architected the field-sales platform that replaced Repsly, a paid SaaS: Django REST API (350+ OpenAPI operations, PostgreSQL row-level security), Next.js web app, SwiftUI iOS app and Terraform on AWS.</li>
-  <li>Replaced paid label, data-sheet and SKU-scanning tools with one internal app, saving the company over $13K a year.</li>
-  </ul>
+  <li>Built FieldOps, a field-sales platform (Django REST API, Next.js, SwiftUI, Postgres job queue, Terraform for AWS), and rebuilt the company website in Next.js 16 (1,764 products, 40 pages, 11 APIs) with Zod, rate limits and CSP.</li>
+  <li>Automated data sheets for 1,583 SKUs in Python (SSIM 0.9995 visual match) and QR labels for 826 products with 0 scan failures.</li>
+</ul>
 <div class="row"><span><b>Front-End Developer Intern</b> | Voyager Group, Bishkek, Kyrgyzstan</span><span class="when">Mar 2022 – Jan 2023</span></div>
 <ul>
   <li>Developed responsive booking interfaces with React and Bootstrap and integrated REST APIs across search and reservation workflows; shipped in two-week Agile sprints with Git code review.</li>
@@ -66,6 +64,10 @@
   <li>Built 15 OpenAI workflows with Zod structured outputs, validating every AI outfit against items the user owns; a 5-intent router sends only 3 intents to a model, so lookups cost zero tokens.</li>
   <li>Enforced row-level security on every table (37 policies) and TOTP MFA at the database layer; 787 automated tests (unit, integration, E2E) in GitHub Actions.</li>
 </ul>
+<div class="row"><span><b>NeuroTech</b> (Rice Datathon) | <i>Python, PyTorch</i></span><span class="when">Jan 2026</span></div>
+<ul>
+  <li>Built an EEGNet-style CNN on 4-class motor EEG (86 subjects), reaching ~51.5% accuracy on 17 unseen subjects (25% chance).</li>
+</ul>
 
 <h2>Technical Skills</h2>
 <div class="skills">
@@ -78,14 +80,12 @@
 </div>
 
 <h2>Education</h2>
-<div class="row"><span><b>Indiana Wesleyan University</b>, Marion, IN</span><span class="when">May 2028</span></div>
-<div>M.S. Artificial Intelligence (Data Analytics)</div>
-<div class="row"><span><b>North American University</b>, Houston, TX</span><span class="when">Dec 2026</span></div>
-<div>B.S. Computer Science (Software Engineering) | GPA: 3.55/4.00 (Major: 3.70/4.00)</div>
+<div class="row"><span><b>North American University</b>, Houston, TX</span><span class="when">Expected Dec 2026</span></div>
+<div>B.S. Computer Science (Software Development) | GPA: 3.58/4.00</div>
 
 <h2>Awards &amp; Leadership</h2>
 <div><b>Honors:</b> ICPC South Central Regional (2025): 2nd place at UH site, Honorable Mention, team captain | National Math Olympiad Gold (2020, 2021)</div>
-<div><b>Certifications:</b> AWS Certified Developer – Associate (2024) | Hugging Face AI Agents (2026) | Anthropic Claude Code 101 (2026)</div>
-<div><b>Leadership:</b> Co-founder &amp; President, KurultAi R&amp;D Club (2024 – Present, 30+ members) | Treasurer &amp; Mentor, ACM at NAU</div>
+<div><b>Certifications:</b> AWS Certified Developer – Associate (2024) | Hugging Face AI Agents Fundamentals (2026) | Anthropic Claude Code 101 (2026)</div>
+<div><b>Leadership:</b> Co-founder &amp; President, KurultAi R&amp;D Club (Aug 2024 – Present), 30+ members, workshops &amp; hackathons | Treasurer &amp; Mentor, ACM at NAU | TA, ZERO ONE</div>
 </body>
 </html>
