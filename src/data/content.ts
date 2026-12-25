@@ -28,7 +28,7 @@ export type Stat = { value: string; label: string };
 
 export const heroStats: Stat[] = [
   { value: "8", label: "engineering & leadership roles (2 incoming)" },
-  { value: "22", label: "projects shipped or prototyped" },
+  { value: "24", label: "projects shipped or prototyped" },
   { value: "3,000+", label: "automated tests across projects" },
   { value: "10+", label: "certifications" },
 ];
@@ -87,6 +87,7 @@ export const experience: Experience[] = [
       "Replaced paid label, data-sheet and SKU-scanning tools with one internal app, saving the company over $13K a year.",
       "Rebuilt the Next.js 16 website covering 1,764 products, 40 pages and 11 APIs, hardened with Zod, CSP and rate limits.",
       "Built hybrid product search over 4,703 SKUs (BM25 + embeddings with reciprocal rank fusion in pgvector), raising precision@10 from 0.737 to 0.868 on 500 real customer questions.",
+      "Other tools I built for the team: Print Studio (Zebra QR and suitability labels, A4 technical sheets), Keystone Forecast (fills the branch forecast workbook from Stone Profits for 5 locations), a Facebook Marketplace listing workspace, and code-drawn product reels.",
       "Automated product data sheets for 1,583 SKUs at 99.975% visual match (SSIM 0.9995), and label generators producing 826 QR cards with 0 scan failures.",
     ],
     stack: ["Swift", "SwiftUI", "SQLite FTS5", "Vision", "Next.js", "Django", "PostgreSQL", "Python", "Terraform", "AWS"],
@@ -174,6 +175,7 @@ export type Project = {
   links: { label: string; href: string }[];
   accent: "lime" | "violet" | "amber" | "sky";
   featured?: boolean;
+  earlier?: boolean;
   category?: "AI / ML" | "Full-stack" | "Web" | "Learning";
 };
 
@@ -314,6 +316,7 @@ export const projects: Project[] = [
   },
   {
     slug: "research-digest",
+    earlier: true,
     name: "research-digest",
     kicker: "Personal tool · solo",
     period: "Nov 2026",
@@ -368,6 +371,34 @@ export const projects: Project[] = [
     category: "AI / ML",
   },
   {
+    slug: "code-drawn-reels",
+    name: "code-drawn-reels",
+    kicker: "Personal project · solo",
+    period: "Nov 2026",
+    role: "Solo developer",
+    oneLiner:
+      "A video engine where Claude Code writes, directs and draws vertical explainer videos in TypeScript canvas code, rendered with headless Chrome and ffmpeg. Separate critic and look-checker subagents reject weak pitches and judge rendered stills before anything is published. It runs a Kyrgyz science-explainer channel with local TTS, captions and QA checks for hook timing, pacing and sync.",
+    stack: ["TypeScript", "Canvas", "Claude Code", "Subagents", "ffmpeg", "TTS"],
+    honesty: "Private repo.",
+    links: [],
+    accent: "sky",
+    category: "AI / ML",
+  },
+  {
+    slug: "claude-reviewers",
+    name: "claude-reviewers",
+    kicker: "Personal tool · solo",
+    period: "Dec 2026",
+    role: "Solo developer",
+    oneLiner:
+      "A multi-agent code-review plugin for Claude Code: one orchestrating skill runs 46 specialized reviewer agents over a change, and a GitHub Actions workflow runs the same review on pull requests in any of my repos.",
+    stack: ["Claude Code", "Agents", "Python", "GitHub Actions"],
+    honesty: "Private repo.",
+    links: [],
+    accent: "lime",
+    category: "AI / ML",
+  },
+  {
     slug: "mcp-hub",
     name: "MCP servers & hub",
     kicker: "Personal tools · solo",
@@ -401,6 +432,7 @@ export const projects: Project[] = [
   },
   {
     slug: "neuroshorts",
+    earlier: true,
     name: "NeuroShorts",
     kicker: "Senior project · solo",
     period: "Spring 2026",
@@ -415,6 +447,7 @@ export const projects: Project[] = [
   },
   {
     slug: "akira",
+    earlier: true,
     name: "Akira AI",
     kicker: "NAU · team of 2",
     period: "Oct — Dec 2025",
@@ -432,6 +465,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hukm-ai",
+    earlier: true,
     name: "Hukm AI",
     kicker: "KurultAi R&D Club",
     period: "Sep 2024 — Present",
@@ -444,6 +478,7 @@ export const projects: Project[] = [
   },
   {
     slug: "study-path",
+    earlier: true,
     name: "Study Path",
     kicker: "Personal · solo",
     period: "Oct — Nov 2025",
@@ -458,6 +493,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ctl",
+    earlier: true,
     name: "CTL",
     kicker: "Personal · solo",
     period: "Dec 2025",
@@ -471,6 +507,7 @@ export const projects: Project[] = [
   },
   {
     slug: "facility-reservation",
+    earlier: true,
     name: "University Facility Reservation",
     kicker: "Ala-Too International University",
     period: "Feb — Jul 2023",
@@ -483,6 +520,7 @@ export const projects: Project[] = [
   },
   {
     slug: "intersport",
+    earlier: true,
     name: "Inter-Sport",
     kicker: "E-commerce",
     period: "Sep 2023 — Jun 2024",
@@ -495,6 +533,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cure-tb",
+    earlier: true,
     name: "USAID Cure TB",
     kicker: "Freelance · Voyager era",
     period: "2022",
@@ -507,6 +546,7 @@ export const projects: Project[] = [
   },
   {
     slug: "child-protection",
+    earlier: true,
     name: "Child Protection Center",
     kicker: "NGO website",
     period: "2022",
@@ -519,6 +559,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cp-roadmap",
+    earlier: true,
     name: "Competitive Programming Roadmap",
     kicker: "Open study guide",
     period: "2025 — 2026",
@@ -531,6 +572,7 @@ export const projects: Project[] = [
   },
   {
     slug: "interactive-learning-tools",
+    earlier: true,
     name: "Hands-on Learning Library",
     kicker: "Open resource · solo",
     period: "Dec 2026",

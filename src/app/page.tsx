@@ -50,7 +50,8 @@ const accentBg: Record<Project["accent"], string> = {
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
-  const more = projects.filter((p) => !p.featured);
+  const more = projects.filter((p) => !p.featured && !p.earlier);
+  const earlier = projects.filter((p) => p.earlier);
 
   return (
     <>
@@ -246,6 +247,26 @@ export default function Home() {
                 <CompactProject key={p.slug} p={p} />
               ))}
             </div>
+            <h3 className="mb-3 mt-12 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+              Earlier work · {earlier.length}
+            </h3>
+            <ul className="divide-y divide-line rounded-xl border border-line">
+              {earlier.map((p) => (
+                <li key={p.slug} className="flex items-baseline justify-between gap-4 px-4 py-2.5 text-sm">
+                  <span>
+                    {p.links[0] ? (
+                      <a href={p.links[0].href} target="_blank" rel="noreferrer" className="font-medium hover:text-accent">
+                        {p.name}
+                      </a>
+                    ) : (
+                      <span className="font-medium">{p.name}</span>
+                    )}
+                    <span className="text-faint"> · {p.kicker}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-[11px] text-faint">{p.period}</span>
+                </li>
+              ))}
+            </ul>
             <a
               href={profile.github}
               target="_blank"
